@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 type Archetype = "spark" | "anchor" | "brain" | "wild";
@@ -975,7 +976,7 @@ export default function Home() {
                     onClick={() => setSelectedFriend(friend)}
                     aria-label={`${friend.name}, ${friendResult.name} 결과 보기`}
                   >
-                    <span className="avatar-bubble"><img src={friendResult.image} alt="" /></span>
+                    <span className="avatar-bubble"><Image src={friendResult.image} alt="" width={160} height={160} /></span>
                     <strong>{friend.name}</strong>
                   </button>
                 );
@@ -984,7 +985,7 @@ export default function Home() {
               {selectedFriend && selectedFriendResult && (
                 <div className="friend-popover" role="status">
                   <button type="button" onClick={() => setSelectedFriend(null)} aria-label="친구 정보 닫기">×</button>
-                  <span className="popover-icon"><img src={selectedFriendResult.image} alt="" /></span>
+                  <span className="popover-icon"><Image src={selectedFriendResult.image} alt="" width={160} height={160} /></span>
                   <span className="popover-copy">
                     <small>{selectedFriend.isMe ? "나의 캐릭터" : `${selectedFriend.name}의 캐릭터`}</small>
                     <strong>{selectedFriendResult.name}</strong>
@@ -1066,7 +1067,7 @@ export default function Home() {
                   aria-label={`${entry.character.name} 상세 보기`}
                 >
                   <span className="catalog-card-image">
-                    <img src={entry.character.image} alt="" />
+                    <Image src={entry.character.image} alt="" width={320} height={320} />
                   </span>
                   <span className="catalog-card-copy">
                     <small>{entry.theme.universe}</small>
@@ -1087,7 +1088,7 @@ export default function Home() {
                 >
                   <button className="catalog-close" type="button" onClick={() => setSelectedCatalogCharacter(null)}>닫기</button>
                   <div className="catalog-detail-image">
-                    <img src={selectedCatalogCharacter.character.image} alt={`${selectedCatalogCharacter.character.name} 캐릭터 이미지`} />
+                    <Image src={selectedCatalogCharacter.character.image} alt={`${selectedCatalogCharacter.character.name} 캐릭터 이미지`} width={480} height={480} />
                   </div>
                   <span className="catalog-detail-universe">{selectedCatalogCharacter.theme.universe} CHARACTER</span>
                   <h2 id="catalog-character-title">{selectedCatalogCharacter.character.name}</h2>
@@ -1121,7 +1122,7 @@ export default function Home() {
             <div className="result-content">
               <span className="result-complete">성격 분석 완료</span>
               <p className="result-lead">당신과 가장 닮은<br />{selectedTheme.universe} 캐릭터는</p>
-              <div className="result-art"><img src={result.image} alt={`${result.name} 캐릭터 이미지`} /></div>
+              <div className="result-art"><Image src={result.image} alt={`${result.name} 캐릭터 이미지`} width={640} height={640} priority /></div>
               <a className="image-credit" href={result.sourceUrl} target="_blank" rel="noreferrer">
                 {result.credit} <span>출처 보기 ↗</span>
               </a>
@@ -1166,7 +1167,7 @@ export default function Home() {
                 <span className="detail-label">BEST MATCH</span>
                 <h2 id="match-title">나랑 잘 맞는 캐릭터</h2>
                 <div className="match-character">
-                  <span><img src={characterAssets[result.match.name].image} alt="" /></span>
+                  <span><Image src={characterAssets[result.match.name].image} alt="" width={160} height={160} /></span>
                   <div><small>{selectedTheme.universe}</small><strong>{result.match.name}</strong></div>
                   <b>BEST</b>
                 </div>
@@ -1190,3 +1191,4 @@ export default function Home() {
     </main>
   );
 }
+
