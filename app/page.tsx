@@ -821,7 +821,7 @@ export default function Home() {
                 value={nicknameDraft}
                 onChange={(event) => { setNicknameDraft(event.target.value); setNicknameError(""); }}
                 maxLength={12}
-                placeholder="예: 지우"
+                placeholder="닉네임을 입력해주세요"
                 autoComplete="nickname"
               />
               <small>{nicknameDraft.trim().length}/12</small>
@@ -1191,4 +1191,3 @@ export default function Home() {
     </main>
   );
 }
-
